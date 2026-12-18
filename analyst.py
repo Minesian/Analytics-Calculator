@@ -40,6 +40,12 @@ def analyst():
             print(f"Medians: {sl[mid - 1]}, {sl[mid]}")            
 
     median()
+
+    def ran():
+        range = sl[c - 1] - sl[0]
+        print(f"Range: {range}")
+
+    ran()
     
     def lims():
 
