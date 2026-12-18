@@ -30,6 +30,16 @@ def analyst():
         print(f"Mean: {mean}")
 
     mean()
+
+    def median():
+        mid = c // 2
+        if n % 2 != 0:
+            print(f"Median: {sl[mid]}")
+
+        else:
+            print(f"Medians: {sl[mid - 1]}, {sl[mid]}")            
+
+    median()
     
     def lims():
 
