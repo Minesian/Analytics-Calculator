@@ -50,4 +50,25 @@ def analyst():
 
     lims()
     
-analyst()
+#replay
+running = True
+
+while running:
+
+    analyst()
+
+    while True:
+
+        redo = input("Replay? (y/n): ").lower()
+
+        if redo == "y":
+            break
+
+        elif redo == "n":
+            print("Done.")
+            running = False
+            break
+
+        else:
+            print("Invalid input. Enter 'y' or 'n'.")
+
