@@ -21,11 +21,23 @@ def analyst():
 
         list.append(n)
 
+    sl = sorted(list)
+    print(f"Sorted list: {sl}")
+
     def mean():
 
         mean = sum(list) / c
         print(f"Mean: {mean}")
 
     mean()
+    
+    def lims():
 
+        mini = sl[0]
+        maxi = sl[c - 1]
+        print(f"Smallest number: {mini}")
+        print(f"Highest number: {maxi}")
+
+    lims()
+    
 analyst()
