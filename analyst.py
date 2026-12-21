@@ -10,58 +10,82 @@ def analyst():
         print("Invalid number of elements. enter a positive integer.")
         return
 
-    list = []
-    
+    dataset = []
+
     for i in range(0, c):
 
         try:
             n = float(input(f"n{i + 1}: "))
         except ValueError:
             print("invalid input.")
+            return
 
-        list.append(n)
+        dataset.append(n)
 
-    sl = sorted(list)
-    print(f"Sorted list: {sl}")
+    sl = sorted(dataset)
+
+    def sm():
+        return f"Sum: {sum(dataset)}"
+    
+
+    def srt():
+        return f"Sorted list: {sl}"
+    srt()
 
     def mean():
 
-        mean = sum(list) / c
-        print(f"Mean: {mean}")
+        mean = sum(dataset) / c
+        return f"Mean: {mean}"
 
-    mean()
+    mean() 
 
     def median():
-        mid = c // 2
+
         if n % 2 != 0:
-            print(f"Median: {sl[mid]}")
+            return f"Median: {sl[c // 2]}"
 
         else:
-            print(f"Medians: {sl[mid - 1]}, {sl[mid]}")            
-
+            return f"Medians: {sl[c // 2] - 1}, {sl[c // 2]}"
+        
     median()
 
-    def ran():
-        range = sl[c - 1] - sl[0]
-        print(f"Range: {range}")
+    def popvar():
+        sqdif = []
+        for i in range(0, c):
+            pv = ((dataset[i] - (sum(dataset) / c)) ** 2) / c
+            sqdif.append(pv)
+        pv = sum(sqdif)
+        return f"Population variance: {pv}"
 
+    def ran():
+        ran = sl[c - 1] - sl[0]
+        return f"Range: {ran}"
     ran()
-    
+
     def lims():
 
         mini = sl[0]
         maxi = sl[c - 1]
-        print(f"Smallest number: {mini}")
-        print(f"Highest number: {maxi}")
+        return f"""Lowest: {mini}
+Highest: {maxi}"""
 
-    lims()
-    
+    return f"""{srt()}
+{sm()}
+{mean()}
+{median()}
+{popvar()}
+{ran()}
+{lims()}"""
+
+
 #replay
 running = True
 
 while running:
 
-    analyst()
+    result = analyst()
+    if result is not None:
+        print(result)
 
     while True:
 
@@ -77,4 +101,3 @@ while running:
 
         else:
             print("Invalid input. Enter 'y' or 'n'.")
-
