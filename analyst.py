@@ -24,59 +24,40 @@ def analyst():
 
     sl = sorted(dataset)
 
-    def sm():
-        return f"Sum: {sum(dataset)}"
-    
-
-    def srt():
-        return f"Sorted list: {sl}"
-    srt()
-
     def mean():
 
         mean = sum(dataset) / c
-        return f"Mean: {mean}"
-
-    mean() 
+        return mean
 
     def median():
 
-        if n % 2 != 0:
-            return f"Median: {sl[c // 2]}"
+        if c % 2 != 0:
+            return sl[c // 2]
 
         else:
-            return f"Medians: {sl[c // 2] - 1}, {sl[c // 2]}"
-        
-    median()
+            return (sl[(c // 2) - 1] + sl[c // 2]) / 2
 
     def popvar():
         sqdif = []
-        for i in range(0, c):
-            pv = ((dataset[i] - (sum(dataset) / c)) ** 2) / c
+        avg = sum(dataset) / c
+        for i in dataset:
+            pv = ((i - avg) ** 2)
             sqdif.append(pv)
-        pv = sum(sqdif)
-        return f"Population variance: {pv}"
+        variance = sum(sqdif) / c
+        return variance
 
     def ran():
         ran = sl[c - 1] - sl[0]
-        return f"Range: {ran}"
-    ran()
+        return ran
 
-    def lims():
-
-        mini = sl[0]
-        maxi = sl[c - 1]
-        return f"""Lowest: {mini}
-Highest: {maxi}"""
-
-    return f"""{srt()}
-{sm()}
-{mean()}
-{median()}
-{popvar()}
-{ran()}
-{lims()}"""
-
+    return f"""Sorted list: {sl}
+Sum: {sum(dataset)}
+Mean: {mean()}
+Median: {median()}
+Population variance: {popvar()}
+Range: {ran()}
+Lowest: {min(dataset)}
+Highest: {max(dataset)}"""
 
 #replay
 running = True
